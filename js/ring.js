@@ -1,6 +1,7 @@
 /* "Build Without Limits": project cards on a curved 3D ring around the silhouette.
    Scrolling turns the ring; the card in front drives the detail panel. */
 (function () {
+  const stageH = () => (document.querySelector('.ring-stage') || {}).clientHeight || innerHeight;
   const sec = document.getElementById('work');
   if (!sec) return;
   const car = document.getElementById('ringCarousel');
@@ -66,11 +67,11 @@
 
   function progress() {
     const r = sec.getBoundingClientRect();
-    return Math.min(1, Math.max(0, -r.top / (r.height - innerHeight)));
+    return Math.min(1, Math.max(0, -r.top / (r.height - stageH())));
   }
   function goTo(i) {
     const top = sec.getBoundingClientRect().top + scrollY;
-    const y = top + (i / (n - 1)) * (sec.offsetHeight - innerHeight) + 2;
+    const y = top + (i / (n - 1)) * (sec.offsetHeight - stageH()) + 2;
     window.__lenis ? window.__lenis.scrollTo(y, { duration: 1.4 }) : scrollTo({ top: y, behavior: 'smooth' });
   }
 
@@ -107,7 +108,7 @@
   }
 
   layout();
-  window.addEventListener('resize', () => { layout(); drawn = false; });
+  let lw = innerWidth; window.addEventListener('resize', () => { if (innerWidth === lw) return; lw = innerWidth; layout(); drawn = false; });
   new IntersectionObserver(([e]) => { visible = e.isIntersecting; }, { rootMargin: '100px' }).observe(sec);
   show(0);
   requestAnimationFrame(frame);

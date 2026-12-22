@@ -68,6 +68,6 @@
   canvas.addEventListener('pointerleave', () => { m.x = m.y = -999; });
   canvas.addEventListener('pointerdown', e => { const r = canvas.getBoundingClientRect(); blast(e.clientX - r.left, e.clientY - r.top); });
   new IntersectionObserver(([e]) => { visible = e.isIntersecting; }).observe(canvas);
-  let rt; window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(build, 200); });
+  let rt, gw = innerWidth; window.addEventListener('resize', () => { if (innerWidth === gw) return; gw = innerWidth; clearTimeout(rt); rt = setTimeout(build, 200); });
   (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => { build(); requestAnimationFrame(frame); });
 })();

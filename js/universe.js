@@ -50,6 +50,7 @@
   let W = 0, H = 0, visible = false, active = -1;
   let stars = new Float32Array(0), starCount = 0;
   function resize() {
+    if (canvas.clientWidth === W && Math.abs(canvas.clientHeight - H) < 2) return;
     W = canvas.clientWidth; H = canvas.clientHeight;
     canvas.width = Math.round(W * DPR); canvas.height = Math.round(H * DPR);
     ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
@@ -62,7 +63,7 @@
 
   function progress() {
     const r = sec.getBoundingClientRect();
-    return Math.min(1, Math.max(0, -r.top / (r.height - innerHeight)));
+    return Math.min(1, Math.max(0, -r.top / (r.height - (canvas.clientHeight || innerHeight))));
   }
 
   // one ribbon = trail split into a few chunks, each stroked twice (glow + core)

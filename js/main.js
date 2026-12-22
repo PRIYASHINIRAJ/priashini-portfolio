@@ -36,8 +36,9 @@
 
   /* ---------- smooth scroll ---------- */
   let lenis = null;
+  ScrollTrigger.config({ ignoreMobileResize: true });
   if (!reduce && typeof Lenis !== 'undefined') {
-    lenis = new Lenis({ lerp: 0.09, smoothWheel: true });
+    lenis = new Lenis({ lerp: 0.09, smoothWheel: true, syncTouch: false });
     lenis.on('scroll', ScrollTrigger.update);
     gsap.ticker.add(t => lenis.raf(t * 1000));
     gsap.ticker.lagSmoothing(0);
@@ -158,7 +159,7 @@
   gsap.from('.svc', { y: 60, opacity: 0, stagger: .1, duration: 1, ease: 'expo.out', scrollTrigger: { trigger: '.svc-list', start: 'top 80%' } });
 
   gsap.to('.tl-line span', { scaleY: 1, ease: 'none', scrollTrigger: { trigger: '.timeline', start: 'top 70%', end: 'bottom 70%', scrub: true } });
-  $$('.tl-item').forEach(el => gsap.from(el, { x: 60, opacity: 0, duration: 1.1, ease: 'expo.out', scrollTrigger: { trigger: el, start: 'top 82%' } }));
+  $$('.tl-item').forEach(el => gsap.from(el, { x: innerWidth > 700 ? 60 : 0, y: innerWidth > 700 ? 0 : 40, opacity: 0, duration: 1.1, ease: 'expo.out', scrollTrigger: { trigger: el, start: 'top 82%' } }));
 
   ScrollTrigger.batch('.by-col', {
     start: 'top 90%',
