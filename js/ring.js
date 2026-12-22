@@ -7,13 +7,15 @@
   const car = document.getElementById('ringCarousel');
   const panel = document.getElementById('ringPanel');
   const numEl = document.getElementById('ringNum');
-  document.getElementById('ringTotal').textContent = '09';
-
   const P = [
     { tag: 'Agentic AI · 3D', title: 'RISHARA HQ', sub: 'AI office · 10 agents',
       text: 'A 3D AI headquarters where <b>10 specialised agents</b> work across 4 departments: Creative (Pixel, Reel, Relay), Sales (Scout, Echo), Finance (Ledger, Quill) and Management (Radar, Atlas, the Rishara CEO agent). They all share <b>one central brain</b>. Walking robot agents, live data wires to the Brain crystal, and a day/night office.',
       chips: ['React Three Fiber', 'Three.js', 'Node.js', 'SQLite', 'Groq', 'Gemini'],
       media: '<img src="assets/rishara-hq.jpg" alt="Rishara HQ 3D AI office">' },
+    { tag: 'Voice AI · Personal', title: 'AUREN', sub: 'Voice AI business partner',
+      text: 'A private AI partner for my studio that I <b>talk to by voice</b> on laptop or phone. It answers from <b>real business records</b> (clients, leads, projects, invoices, tasks and content plans), with a live transcript, barge-in, and a summary after every conversation.',
+      chips: ['LiveKit Agents', 'Python', 'SQLite', 'STT · LLM · TTS'],
+      media: `<div class="mock aur"><div class="mk-top"><b>AUREN</b><span>● listening</span></div><div class="aur-orb"><i></i><i></i><i></i></div><div class="aur-tx"><p class="u">How much is still unpaid this month?</p><p class="a">RM 2,450 across 3 invoices. Want me to remind them?</p></div></div>` },
     { tag: 'AI · EdTech', title: 'KERTAS', sub: 'SPM paper generator',
       text: 'Finds <b>real SPM past and trial papers</b> from requests in English or Bahasa Melayu, checks every PDF and never hands over the same paper twice. Gemini studies the exam format and writes <b>new practice papers</b> with worked answer schemes.',
       chips: ['Gemini', 'n8n', 'Supabase', 'Python', 'Docker'], link: 'https://kertas-spm.vercel.app',
@@ -26,6 +28,14 @@
       text: 'Businesses configure <b>their own AI voice agents</b> that customers talk to in the browser. A live call monitor streams intent and sentiment, with AI call summaries, analytics, an agent builder and order lookup during calls.',
       chips: ['LiveKit', 'Next.js', 'FastAPI', 'PostgreSQL', 'Docker'],
       media: `<div class="mock vox"><div class="mk-top"><b>VoxDesk</b><span class="live-pill">● LIVE 02:14</span></div><div class="vox-wave">${'<i></i>'.repeat(20)}</div><div class="vox-row"><div class="vox-chat"><p class="u">Check my order?</p><p class="a">Sure, what's the number?</p><p class="u">RS-2048</p></div><div class="vox-side"><div><span>Intent</span><b>order_lookup</b></div><div><span>Sentiment</span><b class="pos">Positive ▲</b></div></div></div></div>` },
+    { tag: 'Voice AI · Tamil', title: 'TAMIL VOICE PA', sub: 'AI assistant on a phone call',
+      text: 'My phone rings and I just <b>talk to it in Tamil, Tanglish or English</b>, interrupting whenever I like. Gemini Live listens, thinks and speaks in one real-time session over a Twilio phone line, with tools for <b>calendar, tasks, reminders, email and long-term memory</b>.',
+      chips: ['Gemini Live', 'Twilio', 'TypeScript', 'PostgreSQL', 'Docker'],
+      media: `<div class="mock tph"><div class="mk-top"><b>Incoming call</b><span class="live-pill">● 00:42</span></div><div class="tph-av">அ</div><div class="tph-l"><p>வணக்கம்! இன்னைக்கு 3 meetings இருக்கு.</p><p class="en">Hi! You have 3 meetings today.</p></div><div class="tph-btns"><i></i><i class="end"></i></div></div>` },
+    { tag: 'AI Automation · SaaS', title: 'WHATSAPP AI', sub: 'Enquiries into qualified leads',
+      text: 'Answers customer enquiries on <b>WhatsApp</b> using only the business\'s own information, collects lead details naturally, <b>hands over to a human</b> when needed and alerts the owner. Owners manage leads, FAQs and AI rules from a dashboard. Built on the official WhatsApp Business Cloud API.',
+      chips: ['Next.js', 'Gemini', 'WhatsApp Cloud API', 'TypeScript'], link: 'https://ai-business-auto.vercel.app',
+      media: `<div class="mock lead"><div class="mk-top"><b>New lead</b><span>WhatsApp</span></div><div class="lead-row"><div class="lead-chat"><p class="u">Bridal makeup on 14 March?</p><p class="a">Yes, that date is free! How many people?</p></div><div class="lead-card"><span>Lead</span><b>Qualified ✓</b><span>Date</span><b>14 Mar</b><span>Handoff</span><b>Not needed</b></div></div></div>` },
     { tag: 'Multi-Agent ML', title: 'MARKETMIND', sub: 'Agent council',
       text: 'Explainable <b>multi-agent</b> stock analysis for US stocks and Bursa Malaysia. Scanner, technical, ML and risk agents feed a coordinator that makes a <b>BUY / SELL / HOLD call with its reasons</b>. Paper trades only, each one needs a human to approve it.',
       chips: ['Python', 'scikit-learn', 'Gemini', 'Groq', 'Vercel'],
@@ -48,6 +58,9 @@
       media: `<div class="art kb"><div class="big">✋</div><div class="keys">${'<i></i>'.repeat(30)}</div><p>hand-tracked typing</p></div>` }
   ];
   const n = P.length, step = 360 / n;
+  document.getElementById('ringTotal').textContent = String(n).padStart(2, '0');
+  // about two-thirds of a screen of scrolling per project, however many there are
+  sec.style.height = Math.round(n * 66) + 'vh';
 
   P.forEach((p, i) => {
     const c = document.createElement('div');
